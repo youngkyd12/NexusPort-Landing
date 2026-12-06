@@ -2,10 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background-color: #0b0f17;
-  color: #ffffff;
-  overflow-x: hidden;
+@layer base {
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #0b0f17;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .terminal-container {
+    @apply max-w-[1400px] mx-auto px-6 lg:px-10;
+  }
+
+  /* Block / Bay / Row 1px technical grid (opacity 4-6%, zero blurry orbs) */
+  .bg-yard-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-yard-grid-dense {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Dashed yellow-orange yard lane divider */
+  .divider-yard-dashed {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 90, 31, 0.55) 0px,
+      rgba(255, 90, 31, 0.55) 14px,
+      rgba(245, 158, 11, 0.45) 14px,
+      rgba(245, 158, 11, 0.45) 22px,
+      transparent 22px,
+      transparent 38px
+    );
+  }
+
+  /* Subtle shipping container corrugated steel wall */
+  .bg-corrugated {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 6px,
+      transparent 6px,
+      transparent 16px
+    );
+  }
+
+  /* Thin cam-đen industrial hazard stripe */
+  .bg-hazard-stripe {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #ff5a1f 0px,
+      #ff5a1f 10px,
+      #0b0f17 10px,
+      #0b0f17 20px
+    );
+  }
+
+  /* Chamfered container corner */
+  .clip-corner-tr {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
 }
