@@ -58,7 +58,18 @@ export default function LiveVoyagesSection({
   const [voyageSearch, setVoyageSearch] = useState('')
   const [selectedLine, setSelectedLine] = useState('ALL')
 
-  const voyages = data?.voyages || []
+  const voyages = useMemo(() => {
+    const now = Date.now()
+    return (data?.voyages || []).filter((v) => {
+      const status = String(v.status || '').toLowerCase()
+      if (v.departedAt || ['departed', 'cancelled', 'canceled', 'completed', 'closed'].includes(status)) {
+        return false
+      }
+      if (v.etd && new Date(v.etd).getTime() < now) return false
+      if (v.cyCutoff && new Date(v.cyCutoff).getTime() < now) return false
+      return true
+    })
+  }, [data])
   const summary = data?.summary || {
     totalVoyages: 0,
     scheduledVoyages: 0,

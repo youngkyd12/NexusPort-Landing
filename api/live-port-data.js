@@ -63,6 +63,10 @@ export default async function handler(req, res) {
           FROM export_voyages ev
           LEFT JOIN shipping_lines sl ON sl.id = ev.shipping_line_id
           LEFT JOIN vessels v ON v.id = ev.vessel_id
+          WHERE ev.departed_at IS NULL
+            AND LOWER(COALESCE(ev.status, 'scheduled')) NOT IN ('departed', 'cancelled', 'canceled', 'completed', 'closed')
+            AND (ev.etd IS NULL OR ev.etd >= NOW())
+            AND (ev.cy_cutoff IS NULL OR ev.cy_cutoff >= NOW())
           ORDER BY
             CASE WHEN LOWER(COALESCE(ev.status, '')) IN ('scheduled', 'berthing', 'berthed', 'loading', 'open') THEN 0 ELSE 1 END,
             COALESCE(ev.etd, ev.created_at) ASC
