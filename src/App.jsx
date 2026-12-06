@@ -4,6 +4,7 @@ import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import HeroContent from './components/HeroContent'
 import CoreFeaturesSection from './components/CoreFeaturesSection'
+import LivePortOpsSection from './components/LivePortOpsSection'
 import RoleGrid from './components/RoleGrid'
 import ProcessTimeline from './components/ProcessTimeline'
 import SiteFooter from './components/SiteFooter'
@@ -12,7 +13,7 @@ import SiteFooter from './components/SiteFooter'
 const PORT_VIDEO_SRC = '/port.mp4'
 const FALLBACK_POSTER = '/gate-camera-truck.png'
 
-const OBSERVED_SECTION_IDS = ['features', 'actors', 'workflow', 'contact']
+const OBSERVED_SECTION_IDS = ['features', 'live-ops', 'actors', 'workflow', 'contact']
 
 export default function App() {
   const videoRef = useRef(null)
@@ -128,6 +129,7 @@ export default function App() {
           </section>
 
           <CoreFeaturesSection />
+          <LivePortOpsSection />
           <RoleGrid />
           <ProcessTimeline />
         </main>
