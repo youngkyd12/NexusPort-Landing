@@ -8,6 +8,7 @@ import LiveVoyagesSection from './components/LiveVoyagesSection'
 import LiveFeesSection from './components/LiveFeesSection'
 import RoleGrid from './components/RoleGrid'
 import ProcessTimeline from './components/ProcessTimeline'
+import RegisterSection from './components/RegisterSection'
 import SiteFooter from './components/SiteFooter'
 import useLivePortData from './hooks/useLivePortData'
 
@@ -15,7 +16,7 @@ import useLivePortData from './hooks/useLivePortData'
 const PORT_VIDEO_SRC = '/port.mp4'
 const FALLBACK_POSTER = '/gate-camera-truck.png'
 
-const OBSERVED_SECTION_IDS = ['features', 'voyages', 'fees', 'actors', 'workflow', 'contact']
+const OBSERVED_SECTION_IDS = ['features', 'voyages', 'fees', 'actors', 'workflow', 'register', 'contact']
 
 export default function App() {
   const videoRef = useRef(null)
@@ -150,6 +151,7 @@ export default function App() {
           />
           <RoleGrid />
           <ProcessTimeline />
+          <RegisterSection />
         </main>
 
         <SiteFooter onScrollTo={scrollToSection} />

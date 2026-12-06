@@ -36,6 +36,7 @@ export const NAV_LINKS = [
   { id: 'fees', label: 'Biểu phí', badge: 'Live' },
   { id: 'actors', label: '7 Tác nhân', badge: 'Chuẩn hóa' },
   { id: 'workflow', label: 'Quy trình thông xe' },
+  { id: 'register', label: 'Đăng ký' },
   { id: 'contact', label: 'Về chúng tôi' },
 ]
 
@@ -252,6 +253,7 @@ export const FOOTER_ABOUT_LINKS = [
   { id: 'fees', label: 'Biểu phí dịch vụ Live' },
   { id: 'actors', label: '7 Tác nhân phối hợp' },
   { id: 'workflow', label: 'Quy trình thông xe 5 bước' },
+  { id: 'register', label: 'Đăng ký tài khoản' },
 ]
 
 export const FOOTER_RESOURCE_LINKS = [
