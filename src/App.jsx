@@ -4,21 +4,24 @@ import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import HeroContent from './components/HeroContent'
 import CoreFeaturesSection from './components/CoreFeaturesSection'
-import LivePortOpsSection from './components/LivePortOpsSection'
+import LiveVoyagesSection from './components/LiveVoyagesSection'
+import LiveFeesSection from './components/LiveFeesSection'
 import RoleGrid from './components/RoleGrid'
 import ProcessTimeline from './components/ProcessTimeline'
 import SiteFooter from './components/SiteFooter'
+import useLivePortData from './hooks/useLivePortData'
 
 // Video nền thực tế cảng biển (GIỮ NGUYÊN 100%)
 const PORT_VIDEO_SRC = '/port.mp4'
 const FALLBACK_POSTER = '/gate-camera-truck.png'
 
-const OBSERVED_SECTION_IDS = ['features', 'live-ops', 'actors', 'workflow', 'contact']
+const OBSERVED_SECTION_IDS = ['features', 'voyages', 'fees', 'actors', 'workflow', 'contact']
 
 export default function App() {
   const videoRef = useRef(null)
   const [isVideoLoaded, setIsVideoLoaded] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const livePort = useLivePortData()
 
   // Tự động phát video port.mp4 khi mount (GIỮ NGUYÊN 100%)
   useEffect(() => {
@@ -129,7 +132,22 @@ export default function App() {
           </section>
 
           <CoreFeaturesSection />
-          <LivePortOpsSection />
+          <LiveVoyagesSection
+            data={livePort.data}
+            loading={livePort.loading}
+            refreshing={livePort.refreshing}
+            error={livePort.error}
+            onRefresh={livePort.refresh}
+            onRetry={livePort.retry}
+          />
+          <LiveFeesSection
+            data={livePort.data}
+            loading={livePort.loading}
+            refreshing={livePort.refreshing}
+            error={livePort.error}
+            onRefresh={livePort.refresh}
+            onRetry={livePort.retry}
+          />
           <RoleGrid />
           <ProcessTimeline />
         </main>

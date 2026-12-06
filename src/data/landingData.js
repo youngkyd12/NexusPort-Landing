@@ -32,7 +32,8 @@ export const CONTACT_INFO = {
 
 export const NAV_LINKS = [
   { id: 'features', label: 'Tính năng cốt lõi' },
-  { id: 'live-ops', label: 'Chuyến tàu & Biểu phí', badge: 'Live' },
+  { id: 'voyages', label: 'Chuyến tàu', badge: 'Live' },
+  { id: 'fees', label: 'Biểu phí', badge: 'Live' },
   { id: 'actors', label: '7 Tác nhân', badge: 'Chuẩn hóa' },
   { id: 'workflow', label: 'Quy trình thông xe' },
   { id: 'contact', label: 'Về chúng tôi' },
@@ -247,7 +248,8 @@ export const WORKFLOW_STEPS = [
 export const FOOTER_ABOUT_LINKS = [
   { id: 'top', label: 'Giới thiệu NexusPort' },
   { id: 'features', label: 'Tính năng cốt lõi' },
-  { id: 'live-ops', label: 'Lịch chuyến tàu & Biểu phí Live' },
+  { id: 'voyages', label: 'Lịch chuyến tàu Live' },
+  { id: 'fees', label: 'Biểu phí dịch vụ Live' },
   { id: 'actors', label: '7 Tác nhân phối hợp' },
   { id: 'workflow', label: 'Quy trình thông xe 5 bước' },
 ]
