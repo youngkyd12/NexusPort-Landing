@@ -32,9 +32,9 @@ export const CONTACT_INFO = {
 
 export const NAV_LINKS = [
   { id: 'features', label: 'Tính năng cốt lõi' },
-  { id: 'voyages', label: 'Chuyến tàu', badge: 'Live' },
-  { id: 'fees', label: 'Biểu phí', badge: 'Live' },
-  { id: 'actors', label: '7 Tác nhân', badge: 'Chuẩn hóa' },
+  { id: 'voyages', label: 'Chuyến tàu' },
+  { id: 'fees', label: 'Biểu phí' },
+  { id: 'actors', label: '7 Tác nhân' },
   { id: 'workflow', label: 'Quy trình thông xe' },
   { id: 'register', label: 'Đăng ký' },
   { id: 'contact', label: 'Về chúng tôi' },
